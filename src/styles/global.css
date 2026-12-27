@@ -135,12 +135,12 @@ h1:focus { outline: none; }
 .aiuto-subito a { padding-block: 8px; }
 
 /* Piede */
-.invito { background: var(--crema); padding-block: 48px; }
-.invito h2 { font-size: 2.25rem; margin-bottom: 6px; }
 .arcobaleno { height: 36px; background: linear-gradient(#f8b9b0 0 6px, #fcd3a4 6px 12px, #fdeaa2 12px 18px, #c5e8c5 18px 24px, #aedcf5 24px 30px, #d6caf0 30px); }
 .piede { background: var(--celeste); font-size: 1rem; }
 .piede .contenitore { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
-.piede nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; }
+.piede-destra { flex: 1 1 20rem; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.piede nav { align-self: stretch; }
+.piede nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; }
 .piede a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Pagine di testo */
@@ -151,6 +151,9 @@ h1:focus { outline: none; }
 .testo-lungo ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
 .testo-lungo a { overflow-wrap: anywhere; }
 .da-confermare { background: #ffe9ad; padding: 2px 8px; border-radius: 6px; }
+
+/* Sul telefono i link restano a sinistra, il pulsante a destra */
+@media (max-width: 45em) { .piede nav ul { justify-content: flex-start; } }
 
 /* Alto contrasto di Windows: gli sfondi spariscono, restano i bordi */
 @media (forced-colors: active) {

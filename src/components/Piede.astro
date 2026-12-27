@@ -2,6 +2,7 @@
 import { percorso } from '../lib/percorso';
 import sito from '../data/sito.json';
 import { menu } from '../data/menu';
+const contatti = percorso('/contatti/');
 ---
 <footer class="piede">
   <div class="arcobaleno" aria-hidden="true"></div>
@@ -12,12 +13,15 @@ import { menu } from '../data/menu';
       Codice fiscale {sito.codiceFiscale}<br />
       PEC <a href={`mailto:${sito.pec}`}>{sito.pec}</a>
     </div>
-    <nav aria-label="Link in fondo alla pagina">
-      <ul role="list">
-        {menu.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
-        <li><a href={sito.facebook}>Facebook</a></li>
-        <li><a href={percorso('/privacy/')}>Privacy</a></li>
-      </ul>
-    </nav>
+    <div class="piede-destra">
+      <nav aria-label="Link in fondo alla pagina">
+        <ul role="list">
+          {menu.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
+          <li><a href={sito.facebook}>Facebook</a></li>
+          <li><a href={percorso('/privacy/')}>Privacy</a></li>
+        </ul>
+      </nav>
+      {Astro.url.pathname !== contatti && <a class="pulsante piccolo blu" href={contatti}>Contattaci</a>}
+    </div>
   </div>
 </footer>
