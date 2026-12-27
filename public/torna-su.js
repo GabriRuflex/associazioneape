@@ -1,10 +1,10 @@
-// Freccia "Torna in cima": compare dopo 600 px di scorrimento.
+// Freccia "Torna in cima": compare appena si scorre la pagina, uguale ovunque.
 (() => {
   const freccia = document.querySelector('.torna-su');
   if (!freccia) return;
   let inAttesa = false;
   const aggiorna = () => {
-    freccia.classList.toggle('visibile', window.scrollY > 600);
+    freccia.classList.toggle('visibile', window.scrollY > 100);
     inAttesa = false;
   };
   window.addEventListener('scroll', () => {
