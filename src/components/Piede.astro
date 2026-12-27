@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import sito from '../data/sito.json';
 import { menu } from '../data/menu';
 import Pulsanti from './Pulsanti.astro';
@@ -28,6 +29,7 @@ const { invito = true } = Astro.props;
     <nav aria-label="Link in fondo alla pagina">
       {menu.map((v) => <a href={v.href}>{v.testo}</a>)}
       <a href={sito.facebook}>Facebook</a>
+      <a href={percorso('/privacy/')}>Privacy</a>
     </nav>
   </div>
 </footer>

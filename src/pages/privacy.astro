@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import sito from '../data/sito.json';
+import Fascia from '../components/Fascia.astro';
+---
+<Base titolo="Privacy - APE, Associazione di Psicologia dell'Emergenza" descrizione="Come APE ODV tratta i dati di chi visita il sito, chiama o scrive.">
+  <Fascia titolo="La tua privacy" testo="Quello che ci racconti è prezioso. Qui ti spieghiamo, con parole semplici, come lo proteggiamo." />
+  <div class="contenitore sezione testo-lungo">
+    <p class="da-confermare">Bozza del 27 dicembre 2026, da far verificare prima della pubblicazione.</p>
+
+    <section class="riquadro stretto crema">
+      <h2>In breve</h2>
+      <ul>
+        <li>Per leggere questo sito non devi darci nessun dato.</li>
+        <li>Non usiamo cookie, pubblicità o strumenti che ti seguono.</li>
+        <li>Se ci chiami o ci scrivi, usiamo i tuoi dati solo per risponderti e starti accanto.</li>
+        <li>Puoi chiederci in ogni momento di vederli, correggerli o cancellarli.</li>
+      </ul>
+    </section>
+
+    <section class="riquadro stretto celeste">
+      <h2>Se hai meno di 18 anni</h2>
+      <p>Puoi chiederci cosa facciamo con quello che ci racconti: te lo spieghiamo. Se puoi, parlane anche con un adulto di cui ti fidi. Per aiutarti, a volte abbiamo bisogno di coinvolgere i tuoi genitori o chi si prende cura di te.</p>
+    </section>
+
+    <section>
+      <h2>Chi è responsabile dei tuoi dati</h2>
+      <p>Il titolare del trattamento è {sito.intestatarioIban}, Associazione di Psicologia dell'Emergenza, {sito.indirizzo}, codice fiscale {sito.codiceFiscale}.</p>
+      <p>Per qualsiasi domanda sui tuoi dati scrivi a <a href={`mailto:${sito.email}`}>{sito.email}</a> o alla PEC <a href={`mailto:${sito.pec}`}>{sito.pec}</a>.</p>
+    </section>
+
+    <section>
+      <h2>Quando visiti il sito</h2>
+      <p>Il sito non ha moduli, cookie o statistiche, e non carica nulla da altri siti.</p>
+      <p>È ospitato su GitHub Pages, un servizio di GitHub. Come succede per ogni sito, chi lo ospita riceve il tuo indirizzo IP: GitHub lo registra per motivi di sicurezza. Noi non vediamo questi dati e non li usiamo per riconoscerti. Puoi leggere <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">l'informativa di GitHub</a> (in inglese).</p>
+      <p>La base giuridica è il legittimo interesse a tenere il sito sicuro e funzionante (art. 6, par. 1, lett. f del GDPR).</p>
+    </section>
+
+    <section>
+      <h2>Quando ci chiami o ci scrivi</h2>
+      <p>Riceviamo il tuo numero o indirizzo email, il nome se ce lo dici, e quello che scegli di raccontarci. Ci servono per risponderti, richiamarti e capire insieme come aiutarti.</p>
+      <p>Sei libero di dirci solo quello che vuoi. Senza un recapito, però, non possiamo ricontattarti.</p>
+      <p>Trattiamo questi dati per rispondere alla tua richiesta (art. 6, par. 1, lett. b del GDPR). Se ci racconti qualcosa sulla salute, tua o di un'altra persona, lo trattiamo solo con il consenso esplicito, o per proteggere la vita di qualcuno quando il consenso non si può dare (art. 9, par. 2, lett. a e c). <span class="da-confermare">[Base giuridica e modo di raccogliere il consenso, anche per i minori: da confermare]</span></p>
+      <p><strong>Un consiglio:</strong> nei messaggi e nelle email scrivi solo l'essenziale. Le cose più delicate è meglio dirle a voce.</p>
+    </section>
+
+    <section>
+      <h2>WhatsApp ed email</h2>
+      <p>Se ci scrivi su WhatsApp, il servizio è fornito da WhatsApp Ireland Limited, che tratta alcuni dati per conto proprio, secondo <a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=it">la sua informativa</a>. La nostra email è su Gmail, un servizio di Google, con <a href="https://policies.google.com/privacy?hl=it">la sua informativa</a>.</p>
+      <p>Questi fornitori, come GitHub, possono trattare dati anche fuori dall'Unione europea, con le garanzie che descrivono nelle loro informative. Se preferisci non usarli, chiamaci al <a href={`tel:${sito.telefono.numero}`}>{sito.telefono.testo}</a>.</p>
+    </section>
+
+    <section>
+      <h2>Chi può vedere i tuoi dati</h2>
+      <p>Solo i volontari e i professionisti di APE che si occupano della tua richiesta, tenuti alla riservatezza. Non vendiamo i tuoi dati e non li pubblichiamo.</p>
+      <p>Li comunichiamo ad altri, come i servizi sanitari o le autorità, solo se ce lo chiedi, se lo prevede la legge o se qualcuno è in pericolo.</p>
+    </section>
+
+    <section>
+      <h2>Per quanto tempo li teniamo</h2>
+      <p>Per il tempo necessario a risponderti e a seguirti. Poi li cancelliamo, salvo quelli che la legge ci obbliga a conservare. <span class="da-confermare">[Tempi precisi per messaggi, email ed eventuali schede: da indicare]</span></p>
+    </section>
+
+    <section>
+      <h2>I tuoi diritti</h2>
+      <p>Puoi chiederci di:</p>
+      <ul>
+        <li>sapere quali tuoi dati abbiamo e averne una copia;</li>
+        <li>correggerli, cancellarli o limitarne l'uso;</li>
+        <li>riceverli in un formato riutilizzabile, quando previsto;</li>
+        <li>smettere di usarli, se ti opponi;</li>
+        <li>ritirare il consenso, senza effetti su quanto fatto prima.</li>
+      </ul>
+      <p>Basta scriverci. Ti rispondiamo entro un mese. Se pensi che non abbiamo rispettato i tuoi diritti, puoi presentare un reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+      <p>Non prendiamo decisioni automatiche su di te e non creiamo profili.</p>
+    </section>
+  </div>
+</Base>

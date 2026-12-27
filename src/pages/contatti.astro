@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import sito from '../data/sito.json';
 ---
@@ -12,6 +13,7 @@ import sito from '../data/sito.json';
         <a class="contatto giallo" href={`https://wa.me/${sito.whatsapp}`}><strong>Scrivici</strong><span class="dato">{sito.telefono.testo}</span><span>Su WhatsApp, basta anche un "ciao"</span></a>
       </div>
       <p>Preferisci l'email? <a class="link" href={`mailto:${sito.email}`}>{sito.email}</a></p>
+      <p class="nota"><a href={percorso('/privacy/')}>Come proteggiamo quello che ci racconti</a></p>
       <section class="aiuto-subito">
         <h2>Se hai bisogno di aiuto adesso</h2>
         <div>

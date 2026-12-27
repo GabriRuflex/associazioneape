@@ -33,7 +33,8 @@ Comando di build `npm run build`, comando di deploy `npx wrangler deploy`.
 
 - [ ] Testi approvati da APE, soprattutto quelli per bambini e la frase "ti richiamiamo noi"
 - [ ] IBAN confermato con un estratto conto
-- [ ] Pagina privacy
+- [ ] Pagina privacy (`src/pages/privacy.astro`): far verificare la bozza e completare i punti evidenziati in giallo
+- [ ] Se si passa a Cloudflare, aggiornare nella privacy chi ospita il sito
 - [ ] Dominio associazioneape.org registrato e collegato
 - [ ] `"online": true` in `src/data/sito.json` (finché è `false`, i motori di ricerca non indicizzano il sito)
 
