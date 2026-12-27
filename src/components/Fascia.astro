@@ -5,7 +5,7 @@ const { titolo, testo } = Astro.props;
 ---
 <div class="fascia">
   <div class="contenitore fascia-testo pila">
-    <h1>{titolo}</h1>
+    <h1 id="contenuto" tabindex="-1">{titolo}</h1>
     <p>{testo}</p>
   </div>
   <Onda />

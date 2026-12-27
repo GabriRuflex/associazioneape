@@ -3,8 +3,11 @@ import { percorso } from '../lib/percorso';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/nunito';
 import '../styles/global.css';
+import fontTitoli from '@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2?url';
+import fontTesto from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import sito from '../data/sito.json';
 import Testata from '../components/Testata.astro';
+import Invito from '../components/Invito.astro';
 import Piede from '../components/Piede.astro';
 interface Props { titolo: string; descrizione: string; invito?: boolean }
 const { titolo, descrizione, invito = true } = Astro.props;
@@ -15,9 +18,12 @@ const canonico = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
     <title>{titolo}</title>
     <meta name="description" content={descrizione} />
     {!sito.online && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={fontTitoli} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontTesto} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonico} />
     <link rel="icon" type="image/png" href={percorso('/favicon.png')} />
     <link rel="apple-touch-icon" href={percorso('/apple-touch-icon.png')} />
@@ -31,7 +37,10 @@ const canonico = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Testata />
-    <main id="contenuto"><slot /></main>
-    <Piede invito={invito} />
+    <main>
+      <slot />
+      {invito && <Invito />}
+    </main>
+    <Piede />
   </body>
 </html>

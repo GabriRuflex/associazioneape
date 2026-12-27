@@ -20,9 +20,9 @@ const schede = [
 ---
 <Base titolo={sito.nomeCompleto} descrizione="Ascoltiamo bambini, ragazzi e famiglie dopo un lutto o un evento improvviso. Chiamaci o scrivici su WhatsApp, tutti i giorni dalle 10 alle 19.">
   <div class="fascia">
-    <section class="contenitore apertura griglia ampia" style="--min: 420px">
+    <section class="contenitore apertura griglia ampia" style="--min: 26.25rem">
       <div class="pila">
-        <h1>Siamo qui, accanto a voi.</h1>
+        <h1 id="contenuto" tabindex="-1">Siamo qui, accanto a voi.</h1>
         <p class="grande">Quando succede qualcosa di molto difficile, non dovete affrontarlo da soli. Ascoltiamo bambini, ragazzi e famiglie, con calma.</p>
         <Pulsanti />
         <p class="nota">{sito.orari}. Va bene anche se non sai da dove cominciare.</p>
@@ -34,7 +34,7 @@ const schede = [
 
   <section class="contenitore sezione pila larga">
     <h2>Cosa succede quando ci contatti</h2>
-    <ol class="passi griglia" style="--min: 280px">
+    <ol role="list" class="passi griglia" style="--min: 17.5rem">
       {passi.map((p, i) => (
         <li>
           <span class="numero" aria-hidden="true" style={`background: ${p.colore}`}>{i + 1}</span>

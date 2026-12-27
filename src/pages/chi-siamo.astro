@@ -14,7 +14,7 @@ const storia = [
 ---
 <Base titolo="Chi siamo - APE, Associazione di Psicologia dell'Emergenza" descrizione="Psicologi e volontari formati, Pubblica Assistenza della rete ANPAS con sede a Polverigi. La nostra storia dal 2008.">
   <Fascia titolo="Chi siamo" testo="Psicologi e volontari formati, accanto alle persone quando succede qualcosa di molto difficile." />
-  <section class="contenitore sezione griglia ampia" style="--min: 380px">
+  <section class="contenitore sezione griglia ampia" style="--min: 23.75rem">
     <IllustrazioneTavolo />
     <div class="pila">
       <h2>Un'associazione di volontari</h2>
@@ -24,7 +24,7 @@ const storia = [
   </section>
   <section class="contenitore sezione pila larga" style="padding-top: 0">
     <h2>La nostra storia</h2>
-    <ol class="storia">
+    <ol role="list" class="storia">
       {storia.map((s) => <li><strong style={`background: ${s.colore}`}>{s.anno}</strong><span>{s.testo}</span></li>)}
     </ol>
   </section>

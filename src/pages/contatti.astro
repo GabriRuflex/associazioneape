@@ -6,7 +6,7 @@ import sito from '../data/sito.json';
 <Base titolo="Contatti - APE, Associazione di Psicologia dell'Emergenza" descrizione="Chiama o scrivi ad APE: 351 119 6655, tutti i giorni dalle 10 alle 19." invito={false}>
   <div class="fascia">
     <div class="contenitore contatti">
-      <h1>Ci sentiamo?</h1>
+      <h1 id="contenuto" tabindex="-1">Ci sentiamo?</h1>
       <p style="max-width: 44ch">Scegli il modo che ti fa stare più comodo. Se non rispondiamo subito, ti richiamiamo noi.</p>
       <div class="griglia">
         <a class="contatto blu" href={`tel:${sito.telefono.numero}`}><strong>Chiamaci</strong><span class="dato">{sito.telefono.testo}</span><span>{sito.orari}</span></a>
@@ -24,7 +24,7 @@ import sito from '../data/sito.json';
         <p class="nota">Rispondono di giorno e di notte.</p>
       </section>
       <div>
-        <h2 style="font-size: 22px">Dove siamo</h2>
+        <h2 style="font-size: 1.375rem">Dove siamo</h2>
         <p>{sito.indirizzo}</p>
         <p class="nota">Chiamaci prima di venire, così ti aspettiamo.</p>
       </div>
