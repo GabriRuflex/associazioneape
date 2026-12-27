@@ -1,4 +1,5 @@
 ---
+import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import sito from '../data/sito.json';
 import Fascia from '../components/Fascia.astro';
@@ -9,7 +10,7 @@ import Fascia from '../components/Fascia.astro';
     <section class="riquadro stretto crema">
       <h2>Diventa volontario</h2>
       <p>Non serve essere psicologi. Servono ascolto e voglia di imparare: ti formiamo noi, un passo alla volta.</p>
-      <a class="link" href="/contatti/">Scrivici per conoscerci</a>
+      <a class="link" href={percorso('/contatti/')}>Scrivici per conoscerci</a>
     </section>
     <section class="riquadro stretto verde">
       <h2>Il tuo 5x1000</h2>

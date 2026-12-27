@@ -1,7 +1,7 @@
 # associazioneape.org
 
 Sito di APE ODV, Associazione di Psicologia dell'Emergenza.
-Fatto con [Astro](https://astro.build), pubblicabile su Cloudflare Workers come sito statico.
+Fatto con [Astro](https://astro.build), pubblicabile su GitHub Pages o Cloudflare Workers come sito statico.
 
 ## Comandi
 
@@ -21,7 +21,12 @@ Fatto con [Astro](https://astro.build), pubblicabile su Cloudflare Workers come 
 
 ## Pubblicazione automatica
 
-Su Cloudflare: Workers & Pages, crea un Worker collegando questo repository.
+**GitHub Pages:** Settings > Pages > Source > GitHub Actions (una volta sola).
+Poi ogni push su `main` pubblica il sito con `.github/workflows/pages.yml`.
+Nei link interni usare sempre `percorso('/pagina/')`, così funzionano anche in una sottocartella.
+GitHub Pages ignora `public/_headers`, che vale solo su Cloudflare.
+
+**Cloudflare Workers:** Workers & Pages, crea un Worker collegando questo repository.
 Comando di build `npm run build`, comando di deploy `npx wrangler deploy`.
 
 ## Prima di andare online
