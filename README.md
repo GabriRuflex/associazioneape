@@ -38,5 +38,5 @@ Comando di build `npm run build`, comando di deploy `npx wrangler deploy`.
 - [ ] Dominio associazioneape.org registrato e collegato
 - [ ] `"online": true` in `src/data/sito.json` (finché è `false`, i motori di ricerca non indicizzano il sito)
 
-I font sono inclusi nel sito e non ci sono script, cookie o richieste a servizi esterni.
+I font sono inclusi nel sito e non ci sono cookie o richieste a servizi esterni. L'unico script è `public/torna-su.js`, la freccia per tornare in cima.
 Il logo è di APE ODV.

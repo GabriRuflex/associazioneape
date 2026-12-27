@@ -1,9 +1,0 @@
----
-import { percorso } from '../lib/percorso';
-const contatti = percorso('/contatti/');
----
-{Astro.url.pathname !== contatti && (
-  <a class="contattaci" href={contatti}>
-    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" /></svg>Contattaci
-  </a>
-)}

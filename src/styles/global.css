@@ -80,17 +80,30 @@ h1:focus { outline: none; }
 .giallo { background: var(--giallo); color: var(--testo); }
 .giallo:hover { background: #ffcf57; }
 
-/* Contattaci: sempre visibile in basso a destra, segue chi scorre */
-.contattaci {
-  position: fixed; z-index: 5;
+/* Angolo in basso a destra: "Contattaci" sempre visibile e, dopo un po', la freccia per tornare in cima */
+.angolo {
+  position: fixed; z-index: 5; pointer-events: none;
   right: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-right, 0px));
   bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+}
+.angolo > * { pointer-events: auto; }
+.contattaci {
   display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 999px;
   background: var(--blu); color: #fff; font-weight: 700; text-decoration: none;
   box-shadow: 0 0 0 3px #fff, 0 8px 22px rgb(39 70 94 / 0.3);
 }
 .contattaci:hover { background: #17557c; }
-@media print { .contattaci { display: none; } }
+.torna-su {
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid var(--blu); border-radius: 50%;
+  background: #fff; color: var(--blu); cursor: pointer; box-shadow: 0 4px 14px rgb(39 70 94 / 0.2);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background-color 0.2s, color 0.2s;
+}
+.torna-su.visibile { opacity: 1; visibility: visible; transform: none; }
+.torna-su:hover, .torna-su:focus-visible { background: var(--blu); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .torna-su { transition: none; transform: none; } }
+@media print { .angolo { display: none; } }
 
 /* Fasce e riquadri */
 .fascia { background: var(--celeste); }
