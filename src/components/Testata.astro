@@ -1,6 +1,7 @@
 ---
 import { percorso } from '../lib/percorso';
 import sito from '../data/sito.json';
+import Contattaci from './Contattaci.astro';
 import { menu } from '../data/menu';
 const qui = Astro.url.pathname;
 ---
@@ -10,11 +11,11 @@ const qui = Astro.url.pathname;
       <img src={percorso('/logo.webp')} alt="" width="76" height="76" />
       <span><strong>{sito.nome}</strong> <span>Psicologia dell'Emergenza</span></span>
     </a>
-    <a class="pulsante piccolo blu" href={`tel:${sito.telefono.numero}`}>Chiamaci</a>
+    <nav class="menu" aria-label="Pagine del sito">
+      <ul role="list">
+        {menu.map((v) => <li><a href={v.href} aria-current={qui === v.href ? 'page' : undefined}>{v.testo}</a></li>)}
+      </ul>
+    </nav>
   </div>
-  <nav class="menu" aria-label="Pagine del sito">
-    <ul role="list">
-      {menu.map((v) => <li><a href={v.href} aria-current={qui === v.href ? 'page' : undefined}>{v.testo}</a></li>)}
-    </ul>
-  </nav>
+  <Contattaci />
 </header>

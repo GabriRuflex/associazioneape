@@ -12,7 +12,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-bottom: 6rem; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -53,14 +53,13 @@ h1:focus { outline: none; }
 
 /* Testata */
 .testata { background: var(--celeste); }
-.testata-alto { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 16px 8px; }
+.testata-alto { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-block: 16px 10px; }
 .marchio { flex: 0 1 auto; display: flex; align-items: center; gap: 12px; color: var(--testo); text-decoration: none; line-height: 1.2; }
 .marchio img { flex: none; }
-.testata-alto > .marchio { flex: 1 1 11rem; }
-.testata-alto > .pulsante { flex: none; }
 .marchio strong { display: block; font-family: var(--titoli); font-weight: 600; font-size: 1.4375rem; }
 .marchio span span { font-size: 0.9375rem; }
-.menu { max-width: 1160px; margin-inline: auto; padding: 4px 16px 10px; }
+/* Le voci hanno un margine interno: il menu rientra per restare allineato */
+.menu { margin-inline: calc(-1 * clamp(5px, 1.5vw, 18px)); }
 .menu ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px clamp(0px, calc(1vw - 4px), 12px); }
 .menu a {
   display: flex; align-items: center; min-height: 44px; padding: 4px clamp(5px, 1.5vw, 18px); border-radius: 999px;
@@ -76,11 +75,22 @@ h1:focus { outline: none; }
   display: flex; align-items: center; justify-content: center; gap: 12px;
   padding: 16px 24px; border-radius: 999px; font-size: 1.3125rem; font-weight: 700; text-decoration: none; overflow-wrap: normal;
 }
-.pulsante.piccolo { padding: 9px 20px; font-size: 1.1875rem; }
 .blu { background: var(--blu); color: #fff; }
 .blu:hover { background: #17557c; }
 .giallo { background: var(--giallo); color: var(--testo); }
 .giallo:hover { background: #ffcf57; }
+
+/* Contattaci: sempre visibile in basso a destra, segue chi scorre */
+.contattaci {
+  position: fixed; z-index: 5;
+  right: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 999px;
+  background: var(--blu); color: #fff; font-weight: 700; text-decoration: none;
+  box-shadow: 0 0 0 3px #fff, 0 8px 22px rgb(39 70 94 / 0.3);
+}
+.contattaci:hover { background: #17557c; }
+@media print { .contattaci { display: none; } }
 
 /* Fasce e riquadri */
 .fascia { background: var(--celeste); }
@@ -137,10 +147,8 @@ h1:focus { outline: none; }
 /* Piede */
 .arcobaleno { height: 36px; background: linear-gradient(#f8b9b0 0 6px, #fcd3a4 6px 12px, #fdeaa2 12px 18px, #c5e8c5 18px 24px, #aedcf5 24px 30px, #d6caf0 30px); }
 .piede { background: var(--celeste); font-size: 1rem; }
-.piede .contenitore { padding-block: 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
-.piede-destra { flex: 1 1 20rem; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.piede nav { align-self: stretch; }
-.piede nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; }
+.piede .contenitore { padding-block: 32px 7rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
+.piede nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; }
 .piede a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Pagine di testo */
@@ -152,10 +160,7 @@ h1:focus { outline: none; }
 .testo-lungo a { overflow-wrap: anywhere; }
 .da-confermare { background: #ffe9ad; padding: 2px 8px; border-radius: 6px; }
 
-/* Sul telefono i link restano a sinistra, il pulsante a destra */
-@media (max-width: 45em) { .piede nav ul { justify-content: flex-start; } }
-
 /* Alto contrasto di Windows: gli sfondi spariscono, restano i bordi */
 @media (forced-colors: active) {
-  .pulsante, .contatto, .riquadro, .aiuto-subito { border: 2px solid; }
+  .contattaci, .pulsante, .contatto, .riquadro, .aiuto-subito { border: 2px solid; }
 }
