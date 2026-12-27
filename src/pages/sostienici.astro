@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import sito from '../data/sito.json';
+import Fascia from '../components/Fascia.astro';
+---
+<Base titolo="Sostienici - APE, Associazione di Psicologia dell'Emergenza" descrizione="Diventa volontario, dona il tuo 5x1000 o fai una donazione ad APE ODV.">
+  <Fascia titolo="Sostienici" testo="Con il tuo aiuto possiamo stare accanto a più bambini e famiglie." />
+  <div class="contenitore sezione griglia" style="--min: 320px">
+    <section class="riquadro stretto crema">
+      <h2>Diventa volontario</h2>
+      <p>Non serve essere psicologi. Servono ascolto e voglia di imparare: ti formiamo noi, un passo alla volta.</p>
+      <a class="link" href="/contatti/">Scrivici per conoscerci</a>
+    </section>
+    <section class="riquadro stretto verde">
+      <h2>Il tuo 5x1000</h2>
+      <p>Nella dichiarazione dei redditi, scrivi il nostro codice fiscale. A te non costa nulla.</p>
+      <p class="dato">{sito.codiceFiscale}</p>
+    </section>
+    <section class="riquadro stretto celeste">
+      <h2>Una donazione</h2>
+      <p>Con un bonifico, intestato a {sito.intestatarioIban}.</p>
+      <p>IBAN<br /><span class="dato iban">{sito.iban}</span></p>
+    </section>
+  </div>
+</Base>

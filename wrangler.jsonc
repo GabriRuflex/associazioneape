@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "associazioneape",
+  "compatibility_date": "2026-12-01",
+  // Sito statico: nessun codice Worker, solo i file generati da Astro
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

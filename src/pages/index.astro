@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import sito from '../data/sito.json';
+import Pulsanti from '../components/Pulsanti.astro';
+import Onda from '../components/Onda.astro';
+import Icona from '../components/Icona.astro';
+import IllustrazioneFamiglia from '../components/IllustrazioneFamiglia.astro';
+
+const passi = [
+  { colore: '#fbd0c9', titolo: 'Ti ascoltiamo', testo: 'Una persona parla con te, senza fretta e senza giudicare.' },
+  { colore: '#fdeaa2', titolo: 'Capiamo insieme', testo: 'Ci racconti solo quello che ti senti di raccontare.' },
+  { colore: '#c5e8c5', titolo: 'Facciamo un passo', testo: 'Scegliamo con te la cosa più utile da fare adesso.' },
+];
+const schede = [
+  { ancora: 'bambini', sfondo: 'crema', icona: 'aquilone', titolo: 'Bambini e ragazzi', testo: 'Se sei triste, arrabbiato o hai paura.' },
+  { ancora: 'famiglie', sfondo: 'celeste', icona: 'casa', titolo: 'Genitori e familiari', testo: 'Quando è difficile trovare le parole.' },
+  { ancora: 'scuole', sfondo: 'verde', icona: 'libro', titolo: 'Scuole e soccorritori', testo: 'Dopo i momenti più difficili.' },
+] as const;
+---
+<Base titolo={sito.nomeCompleto} descrizione="Ascoltiamo bambini, ragazzi e famiglie dopo un lutto o un evento improvviso. Chiamaci o scrivici su WhatsApp, tutti i giorni dalle 10 alle 19.">
+  <div class="fascia">
+    <section class="contenitore apertura griglia ampia" style="--min: 420px">
+      <div class="pila">
+        <h1>Siamo qui, accanto a voi.</h1>
+        <p class="grande">Quando succede qualcosa di molto difficile, non dovete affrontarlo da soli. Ascoltiamo bambini, ragazzi e famiglie, con calma.</p>
+        <Pulsanti />
+        <p class="nota">{sito.orari}. Va bene anche se non sai da dove cominciare.</p>
+      </div>
+      <IllustrazioneFamiglia />
+    </section>
+    <Onda />
+  </div>
+
+  <section class="contenitore sezione pila larga">
+    <h2>Cosa succede quando ci contatti</h2>
+    <ol class="passi griglia" style="--min: 280px">
+      {passi.map((p, i) => (
+        <li>
+          <span class="numero" aria-hidden="true" style={`background: ${p.colore}`}>{i + 1}</span>
+          <div><h3>{p.titolo}</h3><p>{p.testo}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="contenitore sezione pila larga" style="padding-top: 0">
+    <h2>Siamo qui per te</h2>
+    <div class="griglia">
+      {schede.map((s) => (
+        <a class={`riquadro stretto scheda ${s.sfondo}`} href={`/come-aiutiamo/#${s.ancora}`}>
+          <Icona nome={s.icona} />
+          <strong>{s.titolo}</strong>
+          <span>{s.testo}</span>
+          <span class="azione">Come vi aiutiamo</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

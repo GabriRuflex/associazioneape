@@ -1,0 +1,16 @@
+{
+  "online": false,
+  "nome": "APE ODV",
+  "nomeCompleto": "APE - Associazione di Psicologia dell'Emergenza",
+  "telefono": { "testo": "351 119 6655", "numero": "+393511196655" },
+  "whatsapp": "393511196655",
+  "orari": "Tutti i giorni, dalle 10 alle 19",
+  "email": "apeancona@gmail.com",
+  "pec": "apeodv@pec.it",
+  "indirizzo": "Via San Giovanni 112, Polverigi (AN)",
+  "codiceFiscale": "93117880422",
+  "iban": "IT57 B020 0837 2210 0010 4342 982",
+  "intestatarioIban": "P.A. APE ODV",
+  "facebook": "https://www.facebook.com/ape.odv/",
+  "libro": "https://www.consiglio.marche.it/informazione_e_comunicazione/pubblicazioni/quaderni/pdf/246.pdf"
+}

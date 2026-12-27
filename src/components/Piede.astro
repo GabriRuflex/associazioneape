@@ -1,0 +1,33 @@
+---
+import sito from '../data/sito.json';
+import { menu } from '../data/menu';
+import Pulsanti from './Pulsanti.astro';
+interface Props { invito?: boolean }
+const { invito = true } = Astro.props;
+---
+{invito && (
+  <section class="invito">
+    <div class="contenitore griglia ampia" style="--min: 340px">
+      <div>
+        <h2>Ci sentiamo?</h2>
+        <p>{sito.orari}. Va bene anche se non sai da dove cominciare.</p>
+      </div>
+      <Pulsanti />
+    </div>
+  </section>
+)}
+<footer class="piede">
+  <div class="arcobaleno" aria-hidden="true"></div>
+  <div class="contenitore">
+    <div>
+      Pubblica Assistenza {sito.nome}<br />
+      {sito.indirizzo}<br />
+      Codice fiscale {sito.codiceFiscale}<br />
+      PEC <a href={`mailto:${sito.pec}`}>{sito.pec}</a>
+    </div>
+    <nav aria-label="Link in fondo alla pagina">
+      {menu.map((v) => <a href={v.href}>{v.testo}</a>)}
+      <a href={sito.facebook}>Facebook</a>
+    </nav>
+  </div>
+</footer>

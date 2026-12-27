@@ -1,0 +1,36 @@
+---
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/nunito';
+import '../styles/global.css';
+import sito from '../data/sito.json';
+import Testata from '../components/Testata.astro';
+import Piede from '../components/Piede.astro';
+interface Props { titolo: string; descrizione: string; invito?: boolean }
+const { titolo, descrizione, invito = true } = Astro.props;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titolo}</title>
+    <meta name="description" content={descrizione} />
+    {!sito.online && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#e3f3fc" />
+    <meta property="og:title" content={titolo} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:url" content={canonico} />
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <Testata />
+    <main id="contenuto"><slot /></main>
+    <Piede invito={invito} />
+  </body>
+</html>

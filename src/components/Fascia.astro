@@ -1,0 +1,12 @@
+---
+import Onda from './Onda.astro';
+interface Props { titolo: string; testo: string }
+const { titolo, testo } = Astro.props;
+---
+<div class="fascia">
+  <div class="contenitore fascia-testo pila">
+    <h1>{titolo}</h1>
+    <p>{testo}</p>
+  </div>
+  <Onda />
+</div>

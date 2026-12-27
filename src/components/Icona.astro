@@ -1,0 +1,16 @@
+---
+interface Props { nome: 'aquilone' | 'casa' | 'libro' | 'cuore' }
+const { nome } = Astro.props;
+---
+{nome === 'aquilone' && (
+<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84"><path d="M44 6L70 32L44 62L20 32Z" fill="#f8b9b0" /><path d="M44 6L70 32H44Z" fill="#fcd3a4" /><path d="M44 62V32H20Z" fill="#aedcf5" /><path d="M44 62q-14 6 -8 12t-14 6" fill="none" stroke="#27465e" stroke-width="3" stroke-linecap="round" /></svg>
+)}
+{nome === 'casa' && (
+<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84"><path d="M14 40H70V76H14Z" fill="#ffffff" /><path d="M6 42L42 10L78 42Z" fill="#f8b9b0" /><path d="M42 68C22 56 28 44 36 46q4 1 6 5q2 -4 6 -5c8 -2 14 10 -6 22z" fill="#1d6796" /></svg>
+)}
+{nome === 'libro' && (
+<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84"><path d="M42 26C32 16 18 16 8 20V68C18 64 32 64 42 74C52 64 66 64 76 68V20C66 16 52 16 42 26Z" fill="#ffffff" /><path d="M42 26V74" stroke="#27465e" stroke-width="3" /><path d="M16 34q10 -2 18 3M16 46q10 -2 18 3" stroke="#aedcf5" stroke-width="5" stroke-linecap="round" fill="none" /><circle cx="59" cy="42" r="9" fill="#ffd978" /></svg>
+)}
+{nome === 'cuore' && (
+<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84"><path d="M42 74C14 58 8 40 14 26q8 -14 22 -6q4 3 6 8q2 -5 6 -8q14 -8 22 6c6 14 0 32 -28 48z" fill="#f8b9b0" /><path d="M37 32h10v9h9v10h-9v9H37v-9h-9V41h9z" fill="#ffffff" /></svg>
+)}

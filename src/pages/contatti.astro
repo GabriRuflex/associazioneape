@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import sito from '../data/sito.json';
+---
+<Base titolo="Contatti - APE, Associazione di Psicologia dell'Emergenza" descrizione="Chiama o scrivi ad APE: 351 119 6655, tutti i giorni dalle 10 alle 19." invito={false}>
+  <div class="fascia">
+    <div class="contenitore contatti">
+      <h1>Ci sentiamo?</h1>
+      <p style="max-width: 44ch">Scegli il modo che ti fa stare più comodo. Se non rispondiamo subito, ti richiamiamo noi.</p>
+      <div class="griglia">
+        <a class="contatto blu" href={`tel:${sito.telefono.numero}`}><strong>Chiamaci</strong><span class="dato">{sito.telefono.testo}</span><span>{sito.orari}</span></a>
+        <a class="contatto giallo" href={`https://wa.me/${sito.whatsapp}`}><strong>Scrivici</strong><span class="dato">{sito.telefono.testo}</span><span>Su WhatsApp, basta anche un "ciao"</span></a>
+      </div>
+      <p>Preferisci l'email? <a class="link" href={`mailto:${sito.email}`}>{sito.email}</a></p>
+      <section class="aiuto-subito">
+        <h2>Se hai bisogno di aiuto adesso</h2>
+        <div>
+          <a href="tel:112"><strong>112</strong> Emergenze</a>
+          <a href="tel:114"><strong>114</strong> Emergenza Infanzia</a>
+          <a href="tel:19696"><strong>19696</strong> Telefono Azzurro</a>
+        </div>
+        <p class="nota">Rispondono di giorno e di notte.</p>
+      </section>
+      <div>
+        <h2 style="font-size: 22px">Dove siamo</h2>
+        <p>{sito.indirizzo}</p>
+        <p class="nota">Chiamaci prima di venire, così ti aspettiamo.</p>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import sito from '../data/sito.json';
+import Fascia from '../components/Fascia.astro';
+import IllustrazioneTavolo from '../components/IllustrazioneTavolo.astro';
+
+const storia = [
+  { anno: '2008', colore: '#fbd0c9', testo: 'APE nasce ad Ancona, da otto fondatori.' },
+  { anno: '2009', colore: '#fcd3a4', testo: "Terremoto dell'Aquila. Restiamo in un campo da aprile a novembre." },
+  { anno: '2012', colore: '#fdeaa2', testo: 'Terremoto in Emilia.' },
+  { anno: '2014', colore: '#c5e8c5', testo: 'Alluvione di Senigallia.' },
+  { anno: '2016', colore: '#aedcf5', testo: 'Terremoti del Centro Italia. Siamo accanto alle comunità e ai bambini delle scuole.' },
+];
+---
+<Base titolo="Chi siamo - APE, Associazione di Psicologia dell'Emergenza" descrizione="Psicologi e volontari formati, Pubblica Assistenza della rete ANPAS con sede a Polverigi. La nostra storia dal 2008.">
+  <Fascia titolo="Chi siamo" testo="Psicologi e volontari formati, accanto alle persone quando succede qualcosa di molto difficile." />
+  <section class="contenitore sezione griglia ampia" style="--min: 380px">
+    <IllustrazioneTavolo />
+    <div class="pila">
+      <h2>Un'associazione di volontari</h2>
+      <p>Siamo l'Associazione di Psicologia dell'Emergenza, una Pubblica Assistenza della rete ANPAS. La nostra sede è a Polverigi.</p>
+      <p>Stiamo accanto a famiglie, bambini e ragazzi dopo un lutto o un evento improvviso, e a chi interviene per soccorrerli.</p>
+    </div>
+  </section>
+  <section class="contenitore sezione pila larga" style="padding-top: 0">
+    <h2>La nostra storia</h2>
+    <ol class="storia">
+      {storia.map((s) => <li><strong style={`background: ${s.colore}`}>{s.anno}</strong><span>{s.testo}</span></li>)}
+    </ol>
+  </section>
+  <section class="contenitore sezione" style="padding-top: 0">
+    <div class="riquadro verde">
+      <h2>Ci vorrebbe tanta colla</h2>
+      <p class="misura">È il libro nato con i bambini delle scuole dopo il terremoto del 2016: i loro disegni, i giochi con le emozioni, i loro racconti. Si legge gratis.</p>
+      <a class="link" href={sito.libro}>Sfoglia il libro</a>
+    </div>
+  </section>
+</Base>

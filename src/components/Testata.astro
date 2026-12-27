@@ -1,0 +1,17 @@
+---
+import sito from '../data/sito.json';
+import { menu } from '../data/menu';
+const qui = Astro.url.pathname;
+---
+<header class="testata">
+  <div class="contenitore testata-alto">
+    <a class="marchio" href="/" aria-label="APE ODV, vai alla home">
+      <img src="/logo.png" alt="" width="76" height="76" />
+      <span><strong>{sito.nome}</strong><span>Psicologia dell'Emergenza</span></span>
+    </a>
+    <a class="pulsante piccolo blu" href={`tel:${sito.telefono.numero}`}>Chiamaci</a>
+  </div>
+  <nav class="menu" aria-label="Pagine del sito">
+    {menu.map((v) => <a href={v.href} aria-current={qui === v.href ? 'page' : undefined}>{v.testo}</a>)}
+  </nav>
+</header>

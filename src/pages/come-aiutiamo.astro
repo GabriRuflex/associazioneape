@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Fascia from '../components/Fascia.astro';
+import Icona from '../components/Icona.astro';
+
+const sezioni = [
+  { id: 'bambini', sfondo: 'crema', icona: 'aquilone', titolo: 'Se sei un bambino o un ragazzo', testi: [
+    'Puoi essere triste, arrabbiato o avere paura. Va bene così, non è colpa tua.',
+    "Non ci sono domande sbagliate. Puoi parlare, disegnare, o anche stare un po' in silenzio.",
+    'Parlane con un adulto di cui ti fidi: potete chiamarci insieme.',
+  ] },
+  { id: 'famiglie', sfondo: 'celeste', icona: 'casa', titolo: 'Se sei un genitore o un familiare', testi: [
+    'Dopo un lutto o un evento improvviso è difficile trovare le parole, soprattutto con i più piccoli. Possiamo cercarle insieme.',
+    'Puoi chiamarci anche per te, non solo per i tuoi figli.',
+  ] },
+  { id: 'scuole', sfondo: 'verde', icona: 'libro', titolo: 'Se sei una scuola', testi: [
+    'Quando succede qualcosa che tocca una classe, siamo accanto a insegnanti, alunni e famiglie.',
+    'Con i bambini usiamo il disegno, il gioco e i racconti per dare un nome alle emozioni.',
+  ] },
+  { id: 'soccorritori', sfondo: 'rosa', icona: 'cuore', titolo: 'Se sei un soccorritore', testi: [
+    'Anche chi aiuta ha bisogno di essere ascoltato. Dopo gli interventi più difficili ci troviamo per parlarne insieme.',
+    'Facciamo anche formazione per volontari e associazioni.',
+  ] },
+] as const;
+---
+<Base titolo="Come aiutiamo - APE, Associazione di Psicologia dell'Emergenza" descrizione="Come APE sta accanto a bambini, ragazzi, genitori, scuole e soccorritori dopo un momento difficile.">
+  <Fascia titolo="Come aiutiamo" testo="Ognuno vive un momento difficile a modo suo. Qui trovi le parole per te, o per chi ti sta vicino." />
+  <div class="contenitore sezione griglia" style="--min: 420px">
+    {sezioni.map((s) => (
+      <section id={s.id} class={`riquadro ${s.sfondo}`}>
+        <Icona nome={s.icona} />
+        <h2>{s.titolo}</h2>
+        {s.testi.map((t) => <p class="misura">{t}</p>)}
+      </section>
+    ))}
+  </div>
+</Base>
