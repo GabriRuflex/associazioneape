@@ -56,9 +56,8 @@ h1:focus { outline: none; }
 .testata-alto { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-block: 16px 10px; }
 .marchio { flex: 0 1 auto; display: flex; align-items: center; gap: 12px; color: var(--testo); text-decoration: none; line-height: 1.2; }
 .marchio img { flex: none; width: clamp(60px, 9vw, 76px); height: auto; }
-/* Accanto al nostro logo, su base bianca come chiede il manuale ANPAS */
+/* Accanto al nostro nome, su base bianca come chiede il manuale ANPAS */
 .marchio .rete { width: clamp(84px, 11vw, 116px); padding: 7px 9px; border-radius: 14px; background: #fff; }
-.marchio > span { order: 1; }
 .marchio strong { display: block; font-family: var(--titoli); font-weight: 600; font-size: clamp(1.0625rem, 0.8rem + 1.1vw, 1.4375rem); text-wrap: balance; }
 .marchio span span { font-size: 0.9375rem; }
 /* Le voci hanno un margine interno: il menu rientra per restare allineato */
