@@ -57,7 +57,7 @@ Comando di build `npm run build`, comando di deploy `npx wrangler deploy`.
 - [ ] Domini siamoape.it e apeancona.it registrati e collegati
 - [ ] Nuova email in `src/data/sito.json` e nella pagina privacy (oggi cita Gmail)
 - [ ] Pages CMS collegato e aggiunto alla pagina privacy, se serve
-- [ ] Dichiarazione di accessibilità (`src/pages/accessibilita.astro`): approvata da APE, con la prova di un lettore di schermo. Aggiornare la data quando cambia il sito
+- [ ] Dichiarazione di accessibilità (`src/pages/accessibilita.astro`): approvata da APE. Aggiornare la data quando cambia il sito
 - [ ] Quando il dominio funziona in HTTPS, aggiungere `Strict-Transport-Security` in `public/_headers`, partendo da una durata breve
 - [ ] `"online": true` in `src/data/sito.json` (finché è `false`, i motori di ricerca non indicizzano il sito)
 
