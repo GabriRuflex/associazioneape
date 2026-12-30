@@ -60,7 +60,6 @@ h1:focus { outline: none; }
 .marchio .rete { width: clamp(84px, 11vw, 116px); padding: 7px 9px; border-radius: 14px; background: #fff; }
 .marchio strong { display: block; font-family: var(--titoli); font-weight: 600; font-size: clamp(1.0625rem, 0.8rem + 1.1vw, 1.4375rem); text-wrap: balance; }
 .marchio span span { font-size: 0.9375rem; }
-@media (max-width: 640px) { .luogo { display: block; } .trattino { display: none; } }
 /* Le voci hanno un margine interno: il menu rientra per restare allineato */
 .menu { margin-inline: calc(-1 * clamp(5px, 1.5vw, 18px)); }
 .menu ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px clamp(0px, calc(1vw - 4px), 12px); }
