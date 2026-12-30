@@ -85,12 +85,18 @@ h1:focus { outline: none; }
 .giallo { background: var(--giallo); color: var(--testo); }
 .giallo:hover { background: #ffcf57; }
 
-/* Angolo in basso a destra: "Contattaci" sempre visibile e, dopo un po', la freccia per tornare in cima */
+/* Angolo in basso a destra: "Contattaci" sempre visibile e, dopo un po', la freccia per tornare in cima. A fine pagina si ferma sopra i link utili, sul telefono sotto */
+.corpo { display: grid; grid-template: auto 1fr auto auto / minmax(0, 1fr); }
+.corpo > * { grid-column: 1; }
+.corpo > header { grid-row: 1; }
+.corpo > main { grid-row: 2; }
+.corpo > footer { grid-row: 3; }
+.corpo > .link-utili { grid-row: 4; }
 .angolo {
-  position: fixed; z-index: 5; pointer-events: none;
-  right: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-right, 0px));
+  position: sticky; grid-row: 1 / 4; place-self: end; margin-bottom: 16px; z-index: 5; pointer-events: none;
+  margin-right: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-right, 0px));
   bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom, 0px));
-  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  display: flex; align-items: center; gap: 12px;
 }
 .angolo > * { pointer-events: auto; }
 .contattaci {
@@ -108,8 +114,7 @@ h1:focus { outline: none; }
 .torna-su.visibile { opacity: 1; visibility: visible; transform: none; }
 .torna-su:hover, .torna-su:focus-visible { background: var(--blu); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .torna-su { transition: none; transform: none; } }
-/* Con lo zoom molto alto l'altezza è poca: i due pulsanti si affiancano */
-@media (max-height: 26rem) { .angolo { flex-direction: row; align-items: center; } }
+@media (max-width: 640px) { .angolo { grid-row: 1 / -1; } }
 @media print { .angolo { display: none; } }
 
 /* Fasce e riquadri */
@@ -194,14 +199,16 @@ h1:focus { outline: none; }
 /* Piede */
 .arcobaleno { height: 36px; background: linear-gradient(#f8b9b0 0 6px, #fcd3a4 6px 12px, #fdeaa2 12px 18px, #c5e8c5 18px 24px, #aedcf5 24px 30px, #d6caf0 30px); }
 .piede { background: var(--celeste); font-size: 1rem; }
-.piede .contenitore { padding-block: 32px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
-.piede nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; }
-.link-utili { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; border-top: 2px solid #aedcf5; padding-top: 12px; }
-.piede .link-utili ul { flex-direction: column; }
-/* Posto per freccia e Contattaci: se non sta accanto ai link, va sotto */
-.link-utili::after { content: ''; flex: 0 1 10.75rem; height: 7.75rem; }
+.piede .contenitore { padding-block: 32px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
+.piede nav ul, .link-utili ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; }
+.link-utili { background: var(--celeste); font-size: 1rem; }
+.link-utili .contenitore { padding-block: 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.link-utili .contenitore::before { content: ''; flex-basis: 100%; margin-bottom: 12px; border-top: 2px solid #aedcf5; }
 .link-utili h2 { font-size: 1.125rem; }
-.piede a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Posto per freccia e Contattaci: sopra i link utili, sul telefono sotto */
+.piede nav { padding-bottom: 4.5rem; }
+@media (max-width: 640px) { .piede nav { padding-bottom: 0; } .link-utili .contenitore { padding-bottom: 5rem; } }
+.piede a, .link-utili a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Pagine di testo */
 .testo-lungo { display: flex; flex-direction: column; gap: 40px; }

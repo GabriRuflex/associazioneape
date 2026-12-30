@@ -7,7 +7,9 @@ import fontTitoli from '@fontsource-variable/fredoka/files/fredoka-latin-wght-no
 import fontTesto from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import sito from '../data/sito.json';
 import Testata from '../components/Testata.astro';
+import Angolo from '../components/Angolo.astro';
 import Piede from '../components/Piede.astro';
+import LinkUtili from '../components/LinkUtili.astro';
 interface Props { titolo: string; descrizione: string }
 const { titolo, descrizione } = Astro.props;
 const canonico = new URL(Astro.url.pathname, Astro.site);
@@ -35,10 +37,14 @@ const canonico = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
-    <Testata />
-    <main>
-      <slot />
-    </main>
-    <Piede />
+    <div class="corpo">
+      <Testata />
+      <Angolo />
+      <main>
+        <slot />
+      </main>
+      <Piede />
+      <LinkUtili />
+    </div>
   </body>
 </html>

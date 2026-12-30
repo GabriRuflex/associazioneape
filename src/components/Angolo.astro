@@ -2,7 +2,7 @@
 import { percorso } from '../lib/percorso';
 const contatti = percorso('/contatti/');
 ---
-<div class="angolo">
+<aside class="angolo" aria-label="Contatto rapido">
   <button class="torna-su" type="button" aria-label="Torna in cima">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
@@ -11,5 +11,5 @@ const contatti = percorso('/contatti/');
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" /></svg>Contattaci
     </a>
   )}
-</div>
+</aside>
 <script is:inline defer src={percorso('/torna-su.js')}></script>
