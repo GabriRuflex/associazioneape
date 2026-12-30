@@ -1,4 +1,4 @@
-# associazioneape.org
+# siamoape.it
 
 Sito di APE ODV, Associazione di Psicologia dell'Emergenza.
 Fatto con [Astro](https://astro.build), pubblicabile su GitHub Pages o Cloudflare Workers come sito statico.
@@ -18,6 +18,25 @@ Fatto con [Astro](https://astro.build), pubblicabile su GitHub Pages o Cloudflar
 - **Voci del menu:** `src/data/menu.ts`
 - **Testi:** `src/pages/`
 - **Colori e stile:** `src/styles/global.css`
+- **Notizie:** dal pannello (sotto), oppure un file in `src/content/notizie/`
+
+## Notizie
+
+La sezione compare da sola nella home, nel piede e in `/notizie/` quando c'è almeno una notizia pubblicata.
+Si scrivono da [Pages CMS](https://app.pagescms.org), senza toccare il codice: `.pages.yml` descrive il modulo e ogni salvataggio diventa un commit che pubblica il sito.
+
+1. Chi gestisce il repository entra in Pages CMS con GitHub e autorizza solo questo repository.
+2. Da Collaborators invita il presidente con la sua email: non gli serve un account GitHub.
+
+Se una notizia ha un errore la pubblicazione si ferma e resta online la versione precedente.
+
+## Domini
+
+- `siamoape.it` è il dominio principale, `apeancona.it` rimanda lì.
+- Entrambi si registrano su OVHcloud, intestati all'associazione, con i nameserver di Cloudflare.
+- Prima di cambiare i nameserver va disattivato DNSSEC su OVHcloud. Poi si riattiva da Cloudflare.
+- La posta di `siamoape.it` è su Microsoft 365: i record MX, SPF, DKIM e DMARC vanno in Cloudflare, senza proxy. DANE richiede DNSSEC attivo.
+- La PEC resta quella attuale.
 
 ## Pubblicazione automatica
 
@@ -35,7 +54,9 @@ Comando di build `npm run build`, comando di deploy `npx wrangler deploy`.
 - [ ] IBAN confermato con un estratto conto
 - [ ] Pagina privacy (`src/pages/privacy.astro`): far verificare la bozza e completare i punti evidenziati in giallo
 - [ ] Se si passa a Cloudflare, aggiornare nella privacy chi ospita il sito
-- [ ] Dominio associazioneape.org registrato e collegato
+- [ ] Domini siamoape.it e apeancona.it registrati e collegati
+- [ ] Nuova email in `src/data/sito.json` e nella pagina privacy (oggi cita Gmail)
+- [ ] Pages CMS collegato e aggiunto alla pagina privacy, se serve
 - [ ] `"online": true` in `src/data/sito.json` (finché è `false`, i motori di ricerca non indicizzano il sito)
 
 I font sono inclusi nel sito e non ci sono cookie o richieste a servizi esterni. L'unico script è `public/torna-su.js`, la freccia per tornare in cima.

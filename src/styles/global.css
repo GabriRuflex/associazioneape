@@ -163,6 +163,22 @@ h1:focus { outline: none; }
 .aiuto-subito div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
 .aiuto-subito a { padding-block: 8px; }
 
+/* Notizie */
+.notizie { list-style: none; padding: 0; }
+.notizia { position: relative; display: flex; flex-direction: column; max-width: 560px; border-radius: 32px; overflow: hidden; background: var(--crema); }
+.notizia:nth-child(3n + 2) { background: var(--celeste); }
+.notizia:nth-child(3n) { background: var(--verde); }
+.notizia img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.notizia div { padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+.notizia time { font-size: 1.0625rem; }
+.notizia h2, .notizia h3 { font-size: 1.625rem; line-height: 1.2; }
+.notizia a::after { content: ''; position: absolute; inset: 0; border-radius: 32px; }
+.testo-notizia > * { max-width: 47.5rem; }
+.testo-notizia > * + * { margin-top: 20px; }
+.testo-notizia > * + h2 { margin-top: 40px; }
+.testo-notizia img { display: block; max-width: min(47.5rem, 100%); height: auto; border-radius: 24px; }
+.testo-notizia .link { display: inline-block; margin-top: 40px; }
+
 /* Piede */
 .arcobaleno { height: 36px; background: linear-gradient(#f8b9b0 0 6px, #fcd3a4 6px 12px, #fdeaa2 12px 18px, #c5e8c5 18px 24px, #aedcf5 24px 30px, #d6caf0 30px); }
 .piede { background: var(--celeste); font-size: 1rem; }
@@ -181,5 +197,5 @@ h1:focus { outline: none; }
 
 /* Alto contrasto di Windows: gli sfondi spariscono, restano i bordi */
 @media (forced-colors: active) {
-  .contattaci, .pulsante, .contatto, .riquadro, .aiuto-subito { border: 2px solid; }
+  .contattaci, .pulsante, .contatto, .riquadro, .aiuto-subito, .notizia { border: 2px solid; }
 }

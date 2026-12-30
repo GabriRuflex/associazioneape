@@ -2,11 +2,14 @@
 import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import sito from '../data/sito.json';
+import SchedeNotizie from '../components/SchedeNotizie.astro';
+import { notiziePubblicate } from '../lib/notizie';
 import Pulsanti from '../components/Pulsanti.astro';
 import Onda from '../components/Onda.astro';
 import Icona from '../components/Icona.astro';
 import IllustrazioneFamiglia from '../components/IllustrazioneFamiglia.astro';
 
+const notizie = (await notiziePubblicate()).slice(0, 2);
 const passi = [
   { colore: '#fbd0c9', titolo: 'Ti ascoltiamo', testo: 'Una persona parla con te, senza fretta e senza giudicare.' },
   { colore: '#fdeaa2', titolo: 'Capiamo insieme', testo: 'Ci racconti solo quello che ti senti di raccontare.' },
@@ -57,4 +60,12 @@ const schede = [
       ))}
     </div>
   </section>
+
+  {notizie.length > 0 && (
+    <section class="contenitore sezione pila larga" style="padding-top: 0">
+      <h2>Ultime notizie</h2>
+      <SchedeNotizie notizie={notizie} titolo="h3" />
+      <a class="link" href={percorso('/notizie/')}>Tutte le notizie</a>
+    </section>
+  )}
 </Base>

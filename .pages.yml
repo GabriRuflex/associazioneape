@@ -1,0 +1,51 @@
+# Pannello per scrivere le notizie: https://app.pagescms.org
+media:
+  input: src/assets/notizie
+  output: ../../assets/notizie
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+
+content:
+  - name: notizie
+    label: Notizie
+    type: collection
+    path: src/content/notizie
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      primary: titolo
+      fields: [titolo, data, pubblicata]
+      sort: [data, titolo]
+      default:
+        sort: data
+        order: desc
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: data
+        label: Data
+        type: date
+        required: true
+      - name: riassunto
+        label: Riassunto
+        description: Una o due frasi. Si leggono nella home e sotto il titolo.
+        type: text
+        required: true
+      - name: foto
+        label: Foto
+        description: Facoltativa. Solo con il permesso di chi si vede, e per i minori dei genitori.
+        type: image
+      - name: descrizioneFoto
+        label: Cosa si vede nella foto
+        description: Una frase per chi non può vederla.
+        type: string
+      - name: body
+        label: Testo
+        description: Non scrivere nomi o dettagli che fanno riconoscere le persone aiutate.
+        type: rich-text
+      - name: pubblicata
+        label: Pubblica sul sito
+        description: Finché è spento, la notizia resta una bozza e non appare sul sito.
+        type: boolean
+        default: false

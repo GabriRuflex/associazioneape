@@ -1,0 +1,42 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Fascia from '../../components/Fascia.astro';
+import SchedeNotizie from '../../components/SchedeNotizie.astro';
+import { percorso } from '../../lib/percorso';
+import { notiziePubblicate, dataEstesa, dataIso } from '../../lib/notizie';
+
+// Elenco (/notizie/) e singole notizie. Senza notizie pubblicate non esiste nessuna delle due pagine.
+export async function getStaticPaths() {
+  const notizie = await notiziePubblicate();
+  if (!notizie.length) return [];
+  return [
+    { params: { id: undefined }, props: { notizie } },
+    ...notizie.map((notizia) => ({ params: { id: notizia.id }, props: { notizia } })),
+  ];
+}
+interface Props { notizie?: CollectionEntry<'notizie'>[]; notizia?: CollectionEntry<'notizie'> }
+const { notizie, notizia } = Astro.props;
+const Testo = notizia && (await render(notizia)).Content;
+const d = notizia?.data;
+---
+{notizie && (
+  <Base titolo="Notizie - APE, Associazione di Psicologia dell'Emergenza" descrizione="Le notizie e le attività di APE ODV.">
+    <Fascia titolo="Notizie" testo="Cosa facciamo, e cosa faremo insieme." />
+    <div class="contenitore sezione"><SchedeNotizie notizie={notizie} /></div>
+  </Base>
+)}
+{d && Testo && (
+  <Base titolo={`${d.titolo} - APE ODV`} descrizione={d.riassunto}>
+    <article>
+      <Fascia titolo={d.titolo} testo={d.riassunto} />
+      <div class="contenitore sezione testo-notizia">
+        <p class="nota"><time datetime={dataIso(d.data)}>{dataEstesa(d.data)}</time></p>
+        {d.foto && <Image src={d.foto} alt={d.descrizioneFoto ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 800px) 92vw, 760px" loading="eager" />}
+        <Testo />
+        <a class="link" href={percorso('/notizie/')}>Tutte le notizie</a>
+      </div>
+    </article>
+  </Base>
+)}
