@@ -1,7 +1,8 @@
 import { getCollection } from 'astro:content';
+import sito from '../data/sito.json';
 
 const pubblicate = async (esempio: boolean) =>
-  (await getCollection('notizie', (n) => n.data.pubblicata && n.data.esempio === esempio)).sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+  (await getCollection('notizie', (n) => sito.notizie && n.data.pubblicata && n.data.esempio === esempio)).sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
 
 // Le notizie vere, dalla più recente
 export const notiziePubblicate = () => pubblicate(false);

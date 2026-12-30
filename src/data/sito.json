@@ -1,5 +1,6 @@
 {
   "online": false,
+  "notizie": false,
   "nome": "APE ODV",
   "nomeCompleto": "APE - Associazione di Psicologia dell'Emergenza",
   "telefono": { "testo": "351 119 6655", "numero": "+393511196655" },

@@ -22,6 +22,8 @@ Fatto con [Astro](https://astro.build), pubblicabile su GitHub Pages o Cloudflar
 
 ## Notizie
 
+La sezione è nascosta finché in `src/data/sito.json` c'è `"notizie": false`; con `true` torna nel menu, nel piede e nella home.
+
 La pagina `/notizie/` è la prima voce del menu. Finché non c'è una notizia vera mostra quelle con `esempio: true`, che poi spariscono da sole. Nella home compaiono solo le notizie vere.
 Si scrivono da [Pages CMS](https://app.pagescms.org), senza toccare il codice: `.pages.yml` descrive il modulo e ogni salvataggio diventa un commit che pubblica il sito.
 
@@ -59,7 +61,7 @@ Comando di build `npm run build`, comando di deploy `npx wrangler deploy`.
 - [ ] Pages CMS collegato e aggiunto alla pagina privacy, se serve
 - [ ] Dichiarazione di accessibilità (`src/pages/accessibilita.astro`): approvata da APE. Aggiornare la data quando cambia il sito
 - [ ] Quando il dominio funziona in HTTPS, aggiungere `Strict-Transport-Security` in `public/_headers`, partendo da una durata breve
-- [ ] Una prima notizia vera, o la voce Notizie tolta da `src/data/menu.ts`
+- [ ] Con una prima notizia vera, `"notizie": true` in `src/data/sito.json`
 - [ ] `"online": true` in `src/data/sito.json` (finché è `false`, i motori di ricerca non indicizzano il sito)
 
 I font sono inclusi nel sito e non ci sono cookie o richieste a servizi esterni. L'unico script è `public/torna-su.js`, la freccia per tornare in cima.
