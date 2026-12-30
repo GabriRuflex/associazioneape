@@ -58,7 +58,7 @@ h1:focus { outline: none; }
 .marchio img { flex: none; width: clamp(60px, 9vw, 76px); height: auto; }
 /* Accanto al nostro nome, su base bianca come chiede il manuale ANPAS */
 .marchio .rete { width: clamp(84px, 11vw, 116px); padding: 7px 9px; border-radius: 14px; background: #fff; }
-.marchio strong { display: block; font-family: var(--titoli); font-weight: 600; font-size: clamp(1.0625rem, 0.8rem + 1.1vw, 1.4375rem); text-wrap: balance; }
+.marchio strong { display: block; font-family: var(--titoli); font-weight: 600; font-size: clamp(1rem, 4.6vw, 1.4375rem); }
 .marchio span span { font-size: 0.9375rem; }
 /* Le voci hanno un margine interno: il menu rientra per restare allineato */
 .menu { margin-inline: calc(-1 * clamp(5px, 1.5vw, 18px)); }
