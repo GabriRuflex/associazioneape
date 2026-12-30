@@ -194,9 +194,12 @@ h1:focus { outline: none; }
 /* Piede */
 .arcobaleno { height: 36px; background: linear-gradient(#f8b9b0 0 6px, #fcd3a4 6px 12px, #fdeaa2 12px 18px, #c5e8c5 18px 24px, #aedcf5 24px 30px, #d6caf0 30px); }
 .piede { background: var(--celeste); font-size: 1rem; }
-.piede .contenitore { padding-block: 32px 9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
+.piede .contenitore { padding-block: 32px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
 .piede nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; }
-.link-utili { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; border-top: 2px solid #aedcf5; padding-top: 12px; }
+.link-utili { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; border-top: 2px solid #aedcf5; padding-top: 12px; }
+.piede .link-utili ul { flex-direction: column; }
+/* Posto per freccia e Contattaci: se non sta accanto ai link, va sotto */
+.link-utili::after { content: ''; flex: 0 1 10.75rem; height: 7.75rem; }
 .link-utili h2 { font-size: 1.125rem; }
 .piede a { display: inline-flex; align-items: center; min-height: 44px; }
 
