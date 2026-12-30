@@ -60,13 +60,16 @@ h1:focus { outline: none; }
 .marchio .rete { width: clamp(84px, 11vw, 116px); padding: 7px 9px; border-radius: 14px; background: #fff; }
 .marchio strong { display: block; font-family: var(--titoli); font-weight: 600; font-size: clamp(1.0625rem, 0.8rem + 1.1vw, 1.4375rem); text-wrap: balance; }
 .marchio span span { font-size: 0.9375rem; }
+@media (max-width: 640px) { .luogo { display: block; } .trattino { display: none; } }
 /* Le voci hanno un margine interno: il menu rientra per restare allineato */
 .menu { margin-inline: calc(-1 * clamp(5px, 1.5vw, 18px)); }
 .menu ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px clamp(0px, calc(1vw - 4px), 12px); }
 .menu a {
   display: flex; align-items: center; min-height: 44px; padding: 4px clamp(5px, 1.5vw, 18px); border-radius: 999px;
-  color: var(--link); font-size: clamp(0.8125rem, 0.2rem + 3vw, 1.0625rem); font-weight: 700; text-decoration: none; white-space: nowrap;
+  color: var(--link); font-size: 1.0625rem; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
+/* Sul telefono le voci stanno su due righe, tre e due */
+@media (max-width: 640px) { .menu ul { max-width: 22rem; row-gap: 0; } .menu a { font-size: 1rem; } }
 .menu a:hover { text-decoration: underline; }
 /* La pagina attuale si riconosce anche senza distinguere i colori */
 .menu a[aria-current='page'] { background: #fff; text-decoration: underline; text-decoration-thickness: 3px; }
@@ -193,6 +196,8 @@ h1:focus { outline: none; }
 .piede { background: var(--celeste); font-size: 1rem; }
 .piede .contenitore { padding-block: 32px 9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
 .piede nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; }
+.link-utili { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; border-top: 2px solid #aedcf5; padding-top: 12px; }
+.link-utili h2 { font-size: 1.125rem; }
 .piede a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Pagine di testo */

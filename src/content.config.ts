@@ -16,6 +16,8 @@ const notizie = defineCollection({
       foto: facoltativo(image()),
       descrizioneFoto: facoltativo(z.string()),
       pubblicata: z.boolean().default(false),
+      // Segnaposto: spariscono da soli con la prima notizia vera
+      esempio: z.boolean().default(false),
     }),
 });
 

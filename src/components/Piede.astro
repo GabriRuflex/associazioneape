@@ -2,8 +2,6 @@
 import { percorso } from '../lib/percorso';
 import sito from '../data/sito.json';
 import { menu } from '../data/menu';
-import { notiziePubblicate } from '../lib/notizie';
-const ciSonoNotizie = (await notiziePubblicate()).length > 0;
 ---
 <footer class="piede">
   <div class="arcobaleno" aria-hidden="true"></div>
@@ -18,10 +16,16 @@ const ciSonoNotizie = (await notiziePubblicate()).length > 0;
     <nav aria-label="Link in fondo alla pagina">
       <ul role="list">
         {menu.map((v) => <li><a href={v.href}>{v.testo}</a></li>)}
-        {ciSonoNotizie && <li><a href={percorso('/notizie/')}>Notizie</a></li>}
         <li><a href={sito.facebook}>Facebook</a></li>
         <li><a href={percorso('/privacy/')}>Privacy</a></li>
         <li><a href={percorso('/accessibilita/')}>Accessibilità</a></li>
+      </ul>
+    </nav>
+    <nav class="link-utili" aria-labelledby="link-utili">
+      <h2 id="link-utili">Link utili</h2>
+      <ul role="list">
+        <li><a href="https://anpasmarche.org/">ANPAS Marche</a></li>
+        <li><a href="https://www.anpas.org/">ANPAS nazionale</a></li>
       </ul>
     </nav>
   </div>

@@ -5,12 +5,11 @@ import Base from '../../layouts/Base.astro';
 import Fascia from '../../components/Fascia.astro';
 import SchedeNotizie from '../../components/SchedeNotizie.astro';
 import { percorso } from '../../lib/percorso';
-import { notiziePubblicate, dataEstesa, dataIso } from '../../lib/notizie';
+import { notizieOEsempi, dataEstesa, dataIso } from '../../lib/notizie';
 
-// Elenco (/notizie/) e singole notizie. Senza notizie pubblicate non esiste nessuna delle due pagine.
+// Elenco (/notizie/) e singole notizie
 export async function getStaticPaths() {
-  const notizie = await notiziePubblicate();
-  if (!notizie.length) return [];
+  const notizie = await notizieOEsempi();
   return [
     { params: { id: undefined }, props: { notizie } },
     ...notizie.map((notizia) => ({ params: { id: notizia.id }, props: { notizia } })),
@@ -24,7 +23,7 @@ const d = notizia?.data;
 {notizie && (
   <Base titolo="Notizie - APE, Associazione di Psicologia dell'Emergenza" descrizione="Le notizie e le attività di APE ODV.">
     <Fascia titolo="Notizie" testo="Cosa facciamo, e cosa faremo insieme." />
-    <div class="contenitore sezione"><SchedeNotizie notizie={notizie} /></div>
+    <div class="contenitore sezione">{notizie.length ? <SchedeNotizie notizie={notizie} /> : <p>Qui troverai presto le nostre notizie.</p>}</div>
   </Base>
 )}
 {d && Testo && (
