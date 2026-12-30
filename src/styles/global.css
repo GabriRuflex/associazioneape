@@ -253,4 +253,5 @@ h1:focus { outline: none; }
 /* Alto contrasto di Windows: gli sfondi spariscono, restano i bordi */
 @media (forced-colors: active) {
   .contattaci, .pulsante, .contatto, .riquadro, .aiuto-subito, .notizia { border: 2px solid; }
+  .menu ul:popover-open { border-block: 2px solid; }
 }
