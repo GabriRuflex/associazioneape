@@ -1,0 +1,10 @@
+---
+/* Ape rivolta a sinistra, centro del corpo in 0,0: va dentro un SVG */
+const { id = 'ape' } = Astro.props;
+---
+<ellipse cx="8" cy="-27" rx="12" ry="19" fill="#fff" transform="rotate(22 8 -27)" /><ellipse cx="-9" cy="-28" rx="11" ry="17" fill="#fff" transform="rotate(-14 -9 -28)" />
+<clipPath id={id}><ellipse rx="34" ry="23" /></clipPath>
+<ellipse rx="34" ry="23" fill="#ffd978" />
+<g clip-path={`url(#${id})`} fill="#7a5a44"><rect x="-6" y="-24" width="10" height="48" /><rect x="13" y="-24" width="10" height="48" /></g>
+<g fill="none" stroke="#7a5a44" stroke-width="3" stroke-linecap="round"><path d="M-24 -17q-3 -11 -12 -12M-18 -20q-1 -12 -9 -15" /><path d="M-26 -3q3.500 -4 7 0M-26 6q5 5 10 0" /></g>
+<circle cx="-13" cy="4" r="3.600" fill="#ffb98f" />

@@ -2,10 +2,18 @@
 import { percorso } from '../lib/percorso';
 import Base from '../layouts/Base.astro';
 import sito from '../data/sito.json';
-import Fascia from '../components/Fascia.astro';
+import Onda from '../components/Onda.astro';
+import IllustrazioneCuore from '../components/IllustrazioneCuore.astro';
 ---
 <Base titolo="Sostienici - APE, Associazione di Psicologia dell'Emergenza" descrizione="Diventa volontario, dona il tuo 5x1000 o fai una donazione ad APE ODV.">
-  <Fascia titolo="Sostienici" testo="Con il tuo aiuto possiamo stare accanto a più bambini e famiglie." />
+  <div class="fascia">
+    <div class="contenitore fascia-testo con-ape">
+      <h1 id="contenuto" tabindex="-1">Sì, amo APE</h1>
+      <p>Dillo anche tu. Con il tuo aiuto possiamo stare accanto a più bambini e famiglie.</p>
+      <IllustrazioneCuore />
+    </div>
+    <Onda />
+  </div>
   <div class="contenitore sezione griglia" style="--min: 20rem">
     <section class="riquadro stretto crema">
       <h2>Diventa volontario</h2>
