@@ -169,6 +169,7 @@ h1:focus { outline: none; }
 .notizia:nth-child(3n + 2) { background: var(--celeste); }
 .notizia:nth-child(3n) { background: var(--verde); }
 .notizia img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.senza-foto { display: block; width: 100%; aspect-ratio: 16 / 10; background: #cfeafa; }
 .notizia div { padding: 28px; display: flex; flex-direction: column; gap: 8px; }
 .notizia time { font-size: 1.0625rem; }
 .notizia h2, .notizia h3 { font-size: 1.625rem; line-height: 1.2; }

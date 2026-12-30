@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import Ape from './Ape.astro';
 import { percorso } from '../lib/percorso';
 import { dataEstesa, dataIso } from '../lib/notizie';
 interface Props { notizie: CollectionEntry<'notizie'>[]; titolo?: 'h2' | 'h3' }
@@ -9,7 +10,14 @@ const { notizie, titolo: Titolo = 'h2' } = Astro.props;
 <ul role="list" class="notizie griglia">
   {notizie.map(({ id, data }) => (
     <li class="notizia">
-      {data.foto && <Image src={data.foto} alt="" widths={[400, 800]} sizes="(max-width: 700px) 92vw, 540px" loading="lazy" />}
+      {data.foto ? (
+        <Image src={data.foto} alt="" widths={[400, 800]} sizes="(max-width: 700px) 92vw, 540px" loading="lazy" />
+      ) : (
+        <svg class="senza-foto" viewBox="0 0 320 200" aria-hidden="true">
+          <path d="M150 108C190 66 236 74 232 108C228 138 190 130 198 98C208 62 262 48 320 62" fill="none" stroke="#8fb4cc" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 12" />
+          <g transform="translate(104 116) rotate(-8)"><Ape id={`ape-${id}`} /></g>
+        </svg>
+      )}
       <div>
         <time datetime={dataIso(data.data)}>{dataEstesa(data.data)}</time>
         <Titolo><a href={percorso(`/notizie/${id}/`)}>{data.titolo}</a></Titolo>
