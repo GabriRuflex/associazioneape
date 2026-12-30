@@ -96,12 +96,12 @@ h1:focus { outline: none; }
   position: sticky; grid-row: 1 / -1; place-self: end; margin-bottom: 16px; z-index: 5; pointer-events: none;
   margin-right: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-right, 0px));
   bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom, 0px));
-  display: flex; align-items: center; gap: 12px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px;
 }
 .angolo > * { pointer-events: auto; }
 .contattaci {
   display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 999px;
-  background: var(--blu); color: #fff; font-weight: 700; text-decoration: none;
+  background: var(--blu); color: #fff; font-weight: 700; text-decoration: none; overflow-wrap: normal;
   box-shadow: 0 0 0 3px #fff, 0 8px 22px rgb(39 70 94 / 0.3);
 }
 .contattaci:hover { background: #17557c; }
@@ -206,7 +206,7 @@ h1:focus { outline: none; }
 .link-utili h2 { font-size: 1.125rem; }
 /* Posto per freccia e Contattaci: accanto ai link, o sotto se non ci sta */
 .link-utili .contenitore::after { content: ''; flex: 0 1 14.75rem; height: 3.5rem; margin-left: auto; }
-@media (max-width: 640px) { .link-utili .contenitore::after { height: 4.25rem; } }
+@media (max-width: 640px) { .link-utili .contenitore::after { height: 4.75rem; } }
 .piede a, .link-utili a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Pagine di testo */
