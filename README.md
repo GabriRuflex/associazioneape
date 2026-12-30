@@ -14,7 +14,7 @@ Fatto con [Astro](https://astro.build), pubblicabile su GitHub Pages o Cloudflar
 
 ## Dove si cambiano le cose
 
-- **Contatti, orari, IBAN, codice fiscale:** `src/data/sito.json`
+- **Contatti, orari, IBAN, codice fiscale, iscrizione al RUNTS:** `src/data/sito.json`
 - **Voci del menu:** `src/data/menu.ts`
 - **Testi:** `src/pages/`
 - **Colori e stile:** `src/styles/global.css`

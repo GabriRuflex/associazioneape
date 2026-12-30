@@ -12,6 +12,7 @@ const ciSonoNotizie = (await notiziePubblicate()).length > 0;
       Pubblica Assistenza {sito.nome}<br />
       {sito.indirizzo}<br />
       Codice fiscale {sito.codiceFiscale}<br />
+      {sito.runts}<br />
       PEC <a href={`mailto:${sito.pec}`}>{sito.pec}</a>
     </div>
     <nav aria-label="Link in fondo alla pagina">
