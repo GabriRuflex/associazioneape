@@ -149,6 +149,10 @@ h1:focus { outline: none; }
 .cuore-ape { grid-column: 2; grid-row: 1 / span 2; width: clamp(130px, 25vw, 300px); height: auto; align-self: center; }
 @media (max-width: 700px) { .cuore-ape { grid-row: 1; } .con-ape h1 { align-self: center; } .con-ape p { grid-column: 1 / -1; } }
 
+.donazione { grid-column: 1 / -1; }
+.donazione .griglia { width: 100%; gap: 24px 48px; }
+.vantaggi { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+
 /* Storia */
 .storia { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 18px; }
 .storia li { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }

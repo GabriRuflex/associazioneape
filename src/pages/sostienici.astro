@@ -5,30 +5,42 @@ import sito from '../data/sito.json';
 import Onda from '../components/Onda.astro';
 import IllustrazioneCuore from '../components/IllustrazioneCuore.astro';
 ---
-<Base titolo="Sostienici - APE, Associazione di Psicologia dell'Emergenza" descrizione="Diventa volontario, dona il tuo 5x1000 o fai una donazione ad APE ODV.">
+<Base titolo="Sostienici - APE, Associazione di Psicologia dell'Emergenza" descrizione="Come aiutare APE ODV: il volontariato, il 5x1000 e le donazioni, detraibili al 35%.">
   <div class="fascia">
     <div class="contenitore fascia-testo con-ape">
       <h1 id="contenuto" tabindex="-1">Sì, amo APE</h1>
-      <p>Dillo anche tu. Con il tuo aiuto possiamo stare accanto a più bambini e famiglie.</p>
+      <p>Con il tuo aiuto possiamo stare accanto a più bambini e famiglie.</p>
       <IllustrazioneCuore />
     </div>
     <Onda />
   </div>
-  <div class="contenitore sezione griglia" style="--min: 20rem">
+  <div class="contenitore sezione griglia" style="--min: 26rem">
     <section class="riquadro stretto crema">
-      <h2>Diventa volontario</h2>
-      <p>Non serve essere psicologi. Servono ascolto e voglia di imparare: ti formiamo noi, un passo alla volta.</p>
-      <a class="link" href={percorso('/contatti/')}>Scrivici per conoscerci</a>
+      <h2>Vuoi aiutarci?</h2>
+      <p>Puoi diventare volontario anche se non sei psicologo. Servono ascolto e voglia di imparare: ti formiamo noi, un passo alla volta.</p>
+      <a class="link" href={percorso('/contatti/')}>Ecco come contattarci</a>
     </section>
     <section class="riquadro stretto verde">
       <h2>Il tuo 5x1000</h2>
-      <p>Nella dichiarazione dei redditi, scrivi il nostro codice fiscale. A te non costa nulla.</p>
+      <p>Nella dichiarazione dei redditi puoi indicare il nostro codice fiscale. A te non costa nulla.</p>
       <p class="dato">{sito.codiceFiscale}</p>
     </section>
-    <section class="riquadro stretto celeste">
+    <section class="riquadro stretto celeste donazione">
       <h2>Una donazione</h2>
-      <p>Con un bonifico, intestato a {sito.intestatarioIban}.</p>
-      <p>IBAN<br /><span class="dato iban">{sito.iban}</span></p>
+      <div class="griglia">
+        <div class="pila">
+          <p>Puoi fare un bonifico intestato a {sito.intestatarioIban}.</p>
+          <p>IBAN<br /><span class="dato iban">{sito.iban}</span></p>
+        </div>
+        <div class="pila">
+          <p>Siamo una ODV, quindi puoi scegliere tra due vantaggi fiscali:</p>
+          <ul class="vantaggi">
+            <li><strong>detrarre il 35%</strong> della donazione dall'IRPEF, fino a 30.000 euro donati all'anno;</li>
+            <li><strong>dedurla dal reddito</strong>, fino al 10% del reddito dichiarato.</li>
+          </ul>
+          <p class="nota">Vale per i pagamenti tracciabili, come il bonifico, e non per i contanti. Per la dichiarazione serve la ricevuta.</p>
+        </div>
+      </div>
     </section>
   </div>
 </Base>
