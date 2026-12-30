@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import sito from '../data/sito.json';
+import Fascia from '../components/Fascia.astro';
+---
+<Base titolo="Accessibilità - APE, Associazione di Psicologia dell'Emergenza" descrizione="Quanto è accessibile il sito di APE ODV, come lo abbiamo verificato e come segnalarci un problema.">
+  <Fascia titolo="Un sito per tutti" testo="Vogliamo che chiunque possa leggere queste pagine e contattarci. Qui ti diciamo cosa abbiamo fatto e cosa resta da fare." />
+  <div class="contenitore sezione testo-lungo">
+    <p class="da-confermare">Bozza del 30 dicembre 2026, da far approvare ad APE prima della pubblicazione.</p>
+
+    <section class="riquadro stretto crema">
+      <h2>Se qualcosa non funziona</h2>
+      <p>Se non riesci a leggere o a usare una parte del sito, dillo a noi: ti diamo l'informazione in un altro modo e proviamo a sistemare il problema.</p>
+      <ul>
+        <li>Telefono: <a class="numero-tel" href={`tel:${sito.telefono.numero}`}>{sito.telefono.testo}</a>, {sito.orari.toLowerCase()}</li>
+        <li><a href={`https://wa.me/${sito.whatsapp}`}>WhatsApp</a>, se preferisci scrivere o non puoi telefonare</li>
+        <li>Email: <a href={`mailto:${sito.email}`}>{sito.email}</a></li>
+        <li>PEC: <a href={`mailto:${sito.pec}`}>{sito.pec}</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Il nostro obiettivo</h2>
+      <p>Seguiamo le linee guida internazionali WCAG 2.2, al livello AA. Sono le regole più usate per rendere un sito utilizzabile anche da chi ha una disabilità.</p>
+      <p>Pubblichiamo questa dichiarazione per scelta, per dire con chiarezza a che punto siamo.</p>
+    </section>
+
+    <section>
+      <h2>A che punto siamo</h2>
+      <p>Per quanto abbiamo potuto verificare, le pagine di questo sito rispettano le WCAG 2.2 al livello AA. Non conosciamo problemi aperti.</p>
+      <p>È una valutazione fatta da noi, non da un ente esterno. Queste prove mancano ancora:</p>
+      <ul>
+        <li>la lettura con un lettore di schermo, come NVDA, VoiceOver o TalkBack;</li>
+        <li>la prova da parte di persone con disabilità.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Cosa abbiamo fatto</h2>
+      <ul>
+        <li>Testi brevi e parole semplici.</li>
+        <li>Più modi per contattarci: a voce, su WhatsApp o per email.</li>
+        <li>Tutto il sito si usa anche solo con la tastiera, e si vede sempre dove ti trovi.</li>
+        <li>In ogni pagina il primo link permette di saltare il menu.</li>
+        <li>I testi hanno un buon contrasto con lo sfondo e si possono ingrandire fino al doppio.</li>
+        <li>Le pagine si leggono anche su schermi molto stretti, senza scorrere di lato.</li>
+        <li>I disegni che raccontano qualcosa hanno una descrizione.</li>
+        <li>Non ci sono video, suoni o immagini che si muovono da soli. Se hai chiesto al tuo dispositivo meno movimento, lo rispettiamo.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Quello che non dipende da noi</h2>
+      <p>Alcuni link portano a contenuti di altri, che non abbiamo verificato:</p>
+      <ul>
+        <li>il libro "Ci vorrebbe tanta colla", un PDF pubblicato dal Consiglio regionale delle Marche;</li>
+        <li>WhatsApp e Facebook.</li>
+      </ul>
+      <p>Se il PDF è difficile da leggere, contattaci e cerchiamo insieme una soluzione.</p>
+    </section>
+
+    <section>
+      <h2>Come abbiamo verificato</h2>
+      <p>Il 30 dicembre 2026 abbiamo controllato tutte le pagine, nel formato computer e telefono:</p>
+      <ul>
+        <li>con lo strumento automatico axe-core, sulle regole WCAG 2.0, 2.1 e 2.2 di livello A e AA;</li>
+        <li>con prove di uso da tastiera, testo ingrandito, spaziatura del testo, schermi stretti e movimento ridotto.</li>
+      </ul>
+      <p>Aggiorniamo questa pagina quando il sito cambia in modo importante.</p>
+    </section>
+  </div>
+</Base>

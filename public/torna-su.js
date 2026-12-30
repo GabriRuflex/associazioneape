@@ -4,7 +4,10 @@
   if (!freccia) return;
   let inAttesa = false;
   const aggiorna = () => {
-    freccia.classList.toggle('visibile', window.scrollY > 100);
+    const visibile = window.scrollY > 100;
+    // Se la freccia sparisce mentre è selezionata, la tastiera riparte dal titolo
+    if (!visibile && document.activeElement === freccia) document.getElementById('contenuto')?.focus({ preventScroll: true });
+    freccia.classList.toggle('visibile', visibile);
     inAttesa = false;
   };
   window.addEventListener('scroll', () => {
