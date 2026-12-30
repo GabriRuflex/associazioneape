@@ -14,7 +14,10 @@ const qui = Astro.url.pathname;
       <img class="rete" src={percorso('/anpas-marche.webp')} alt="ANPAS Marche" width="421" height="217" />
     </div>
     <nav class="menu" aria-label="Pagine del sito">
-      <ul role="list">
+      <button type="button" class="apri-menu" popovertarget="voci-menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="righe" d="M3 6h18M3 12h18M3 18h18" /><path class="croce" d="M5 5l14 14M19 5L5 19" /></svg>
+      </button>
+      <ul id="voci-menu" role="list" popover>
         {menu.map((v) => <li><a href={v.href} aria-current={qui === v.href ? 'page' : undefined}>{v.testo}</a></li>)}
       </ul>
     </nav>
